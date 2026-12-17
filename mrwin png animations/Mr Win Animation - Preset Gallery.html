@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mr Win Animation — 104 Visual Animation Presets</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --panel: #171a23;
+    --card: #1d2230;
+    --border: #2b3245;
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+    --accent: #38bdf8;
+    --accent2: #a855f7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    background: var(--bg); color: var(--text); padding: 24px;
+  }
+  .header {
+    max-width: 1320px; margin: 0 auto 20px; display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-between; gap: 16px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px;
+  }
+  h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input[type="search"] {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 12px; font-size: 13px; width: 220px; outline: none;
+  }
+  input[type="search"]:focus { border-color: var(--accent); }
+  .pill {
+    background: var(--card); color: var(--muted); border: 1px solid var(--border);
+    border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .pill.active {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #090b10; border-color: transparent;
+  }
+  .grid {
+    max-width: 1320px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 14px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px; cursor: pointer; transition: border-color .15s, transform .15s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .stage {
+    height: 108px; background: radial-gradient(circle at 50% 45%, #232a3d 0%, #11141d 100%);
+    border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    perspective: 420px; position: relative;
+  }
+  .png-box {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: linear-gradient(135deg, #38bdf8, #818cf8 55%, #c084fc);
+    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 12px; color: #090b10; letter-spacing: 0.04em;
+    will-change: transform, opacity, filter;
+  }
+  .meta { margin-top: 9px; display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+  .num { font-size: 11px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .cat { font-size: 10px; color: var(--muted); text-transform: uppercase; }
+  .name { font-size: 12.5px; font-weight: 600; margin-top: 3px; line-height: 1.3; color: var(--text); }
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; background: #10b981; color: #04130d;
+    padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 700;
+    opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>Mr Win Animation — Visual Preset Gallery</h1>
+      <div class="sub">104 animated PNG presets · Click any box to copy its preset name for DaVinci Resolve</div>
+    </div>
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search presets (e.g. 3D, spin, left)..." />
+      <button class="pill active" data-cat="All">All (104)</button>
+      <button class="pill" data-cat="Slide">Slide (16)</button>
+      <button class="pill" data-cat="Zoom">Zoom (14)</button>
+      <button class="pill" data-cat="Spin+Zoom">Spin+Zoom (16)</button>
+      <button class="pill" data-cat="Spin">Spin (14)</button>
+      <button class="pill" data-cat="Kinetic">Kinetic (20)</button>
+      <button class="pill" data-cat="Combo">Combo (24)</button>
+    </div>
+  </div>
+  <div id="grid" class="grid"></div>
+  <div id="toast" class="toast"></div>
+<script>
+const PRESETS = [{"id":1,"name":"Slide: Smooth From Left","px":-0.85,"py":0.0,"zoom":1.0,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":3,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":2,"name":"Slide: Smooth From Right","px":0.85,"py":0.0,"zoom":1.0,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":3,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":3,"name":"Slide: Smooth From Top","px":0.0,"py":0.85,"zoom":1.0,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":3,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":4,"name":"Slide: Smooth From Bottom","px":0.0,"py":-0.85,"zoom":1.0,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":3,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":5,"name":"Slide: Whip From Left (Blur)","px":-1.25,"py":0.0,"zoom":1.0,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.3,"blur":18.0,"curve":6,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":6,"name":"Slide: Whip From Right (Blur)","px":1.25,"py":0.0,"zoom":1.0,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.3,"blur":18.0,"curve":6,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":7,"name":"Slide: Whip From Top (Blur)","px":0.0,"py":1.25,"zoom":1.0,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.3,"blur":18.0,"curve":6,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":8,"name":"Slide: Whip From Bottom (Blur)","px":0.0,"py":-1.25,"zoom":1.0,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.3,"blur":18.0,"curve":6,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":9,"name":"Slide: Overshoot Left","px":-0.75,"py":0.0,"zoom":1.0,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":8,"ease":1,"strength":1.2,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":10,"name":"Slide: Overshoot Right","px":0.75,"py":0.0,"zoom":1.0,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":8,"ease":1,"strength":1.2,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":11,"name":"Slide: Bounce Drop Top","px":0.0,"py":0.95,"zoom":1.0,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":1.0,"blur":0.0,"curve":10,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":12,"name":"Slide: Elastic Bottom Rise","px":0.0,"py":-0.75,"zoom":1.0,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":9,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":13,"name":"Slide: Diagonal Top-Left","px":-0.75,"py":0.65,"zoom":0.85,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":4,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":14,"name":"Slide: Diagonal Top-Right","px":0.75,"py":0.65,"zoom":0.85,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":4,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":15,"name":"Slide: Diagonal Bottom-Left","px":-0.75,"py":-0.65,"zoom":0.85,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":4,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":16,"name":"Slide: Diagonal Bottom-Right","px":0.75,"py":-0.65,"zoom":0.85,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":4,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":17,"name":"Zoom: Bounce Pop In","px":0.0,"py":0.0,"zoom":0.05,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":10,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":18,"name":"Zoom: Elastic Spring Pop","px":0.0,"py":0.0,"zoom":0.15,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":9,"ease":1,"strength":1.1,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":19,"name":"Zoom: Back Overshoot Pop","px":0.0,"py":0.0,"zoom":0.35,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":8,"ease":1,"strength":1.4,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":20,"name":"Zoom: Macro Punch In","px":0.0,"py":0.0,"zoom":2.2,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":10.0,"curve":5,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":21,"name":"Zoom: Micro Emerge","px":0.0,"py":0.0,"zoom":0.1,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":4,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":22,"name":"Zoom: Drop-In Slam","px":0.0,"py":0.0,"zoom":2.6,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":14.0,"curve":6,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":23,"name":"Zoom: Squash & Stretch Pop","px":0.0,"py":0.0,"zoom":0.25,"aspect":1.75,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":8,"ease":1,"strength":1.3,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":24,"name":"Zoom: Vertical Stretch Pop","px":0.0,"py":0.0,"zoom":0.3,"aspect":0.45,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":9,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":25,"name":"Zoom: Horizontal Wipe Stretch","px":0.0,"py":0.0,"zoom":0.6,"aspect":2.4,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":4,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":26,"name":"Zoom: Gentle Fade Zoom","px":0.0,"py":0.0,"zoom":0.88,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":1,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":27,"name":"Zoom: Telephoto Pull Back","px":0.0,"py":0.0,"zoom":1.45,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":3,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":28,"name":"Zoom: Snappy Sticker Pop","px":0.0,"py":0.0,"zoom":0.4,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":8,"ease":1,"strength":1.8,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":29,"name":"Zoom: Soft Focus Emerge","px":0.0,"py":0.0,"zoom":0.75,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":24.0,"curve":2,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":30,"name":"Zoom: Sub-Zero Expand","px":0.0,"py":0.0,"zoom":0.02,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":1.0,"blur":0.0,"curve":6,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":31,"name":"Spin+Zoom: CW 360 + Zoom In","px":0.0,"py":0.0,"zoom":0.1,"aspect":1.0,"angle":-360.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":4,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":32,"name":"Spin+Zoom: CCW 360 + Zoom In","px":0.0,"py":0.0,"zoom":0.1,"aspect":1.0,"angle":360.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":4,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":33,"name":"Spin+Zoom: Double 720 Vortex","px":0.0,"py":0.0,"zoom":0.05,"aspect":1.0,"angle":-720.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":12.0,"curve":5,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":34,"name":"Spin+Zoom: Pull-Out Spin CCW","px":0.0,"py":0.0,"zoom":2.1,"aspect":1.0,"angle":540.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":10.0,"curve":4,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":35,"name":"Spin+Zoom: Spiral From Left","px":-0.85,"py":0.0,"zoom":0.25,"aspect":1.0,"angle":-180.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":4,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":36,"name":"Spin+Zoom: Spiral From Right","px":0.85,"py":0.0,"zoom":0.25,"aspect":1.0,"angle":180.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":4,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":37,"name":"Spin+Zoom: Spiral Drop Top","px":0.0,"py":0.85,"zoom":0.35,"aspect":1.0,"angle":-120.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":4,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":38,"name":"Spin+Zoom: Tornado Rise Bottom","px":0.0,"py":-0.9,"zoom":0.2,"aspect":1.0,"angle":360.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":5,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":39,"name":"Spin+Zoom: Quarter-Turn Snap","px":0.0,"py":0.0,"zoom":0.55,"aspect":1.0,"angle":-90.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":8,"ease":1,"strength":1.3,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":40,"name":"Spin+Zoom: Half-Flip Zoom","px":0.0,"py":0.0,"zoom":0.3,"aspect":1.0,"angle":180.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":6,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":41,"name":"Spin+Zoom: Elastic Spin Pop","px":0.0,"py":0.0,"zoom":0.45,"aspect":1.0,"angle":-45.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":9,"ease":1,"strength":1.1,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":42,"name":"Spin+Zoom: Bounce Spin In","px":0.0,"py":0.0,"zoom":0.35,"aspect":1.0,"angle":-90.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":10,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":43,"name":"Spin+Zoom: Tilt-Whip Left","px":-1.0,"py":0.0,"zoom":0.7,"aspect":1.0,"angle":-25.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":16.0,"curve":6,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":44,"name":"Spin+Zoom: Pendulum Swing Zoom","px":0.0,"py":0.0,"zoom":0.65,"aspect":1.0,"angle":35.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":9,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":45,"name":"Spin+Zoom: Clockwise Rush","px":0.0,"py":0.0,"zoom":1.65,"aspect":1.0,"angle":-180.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":8.0,"curve":5,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":46,"name":"Spin+Zoom: Counter-Rush","px":0.0,"py":0.0,"zoom":1.65,"aspect":1.0,"angle":180.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":8.0,"curve":5,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":47,"name":"Spin: Smooth 360 CW","px":0.0,"py":0.0,"zoom":1.0,"aspect":1.0,"angle":-360.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":3,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":48,"name":"Spin: Smooth 360 CCW","px":0.0,"py":0.0,"zoom":1.0,"aspect":1.0,"angle":360.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":3,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":49,"name":"Spin: Fast 720 Whip","px":0.0,"py":0.0,"zoom":1.0,"aspect":1.0,"angle":-720.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.2,"blur":14.0,"curve":6,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":50,"name":"Spin: Quarter Tilt Left","px":0.0,"py":0.0,"zoom":1.0,"aspect":1.0,"angle":-22.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":8,"ease":1,"strength":1.2,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":51,"name":"Spin: Quarter Tilt Right","px":0.0,"py":0.0,"zoom":1.0,"aspect":1.0,"angle":22.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":8,"ease":1,"strength":1.2,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":52,"name":"Spin: Pendulum Swing","px":0.0,"py":0.0,"zoom":1.0,"aspect":1.0,"angle":42.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":9,"ease":1,"strength":1.2,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":53,"name":"Spin: Windup Back 180","px":0.0,"py":0.0,"zoom":1.0,"aspect":1.0,"angle":-180.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":8,"ease":1,"strength":1.5,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":54,"name":"Spin: Snap 90 CW","px":0.0,"py":0.0,"zoom":1.0,"aspect":1.0,"angle":-90.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":5,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":55,"name":"Spin: Snap 90 CCW","px":0.0,"py":0.0,"zoom":1.0,"aspect":1.0,"angle":90.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":5,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":56,"name":"Spin: Gentle Dutch Tilt","px":0.0,"py":0.0,"zoom":0.92,"aspect":1.0,"angle":-12.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":2,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":57,"name":"Spin: Corner Hinge Drop","px":0.0,"py":0.45,"zoom":1.0,"aspect":1.0,"angle":-45.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":10,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":58,"name":"Spin: Roll-In From Left","px":-1.0,"py":0.0,"zoom":1.0,"aspect":1.0,"angle":-360.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":3,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":59,"name":"Spin: Roll-In From Right","px":1.0,"py":0.0,"zoom":1.0,"aspect":1.0,"angle":360.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":3,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":60,"name":"Spin: Elastic Wobble Settle","px":0.0,"py":0.0,"zoom":0.8,"aspect":1.0,"angle":28.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":9,"ease":1,"strength":1.3,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":61,"name":"Kinetic: Swing In From Left","px":-0.75,"py":0.0,"zoom":0.85,"aspect":1.0,"angle":-35.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":9,"ease":1,"strength":1.1,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":62,"name":"Kinetic: Swing In From Right","px":0.75,"py":0.0,"zoom":0.85,"aspect":1.0,"angle":35.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":9,"ease":1,"strength":1.1,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":63,"name":"Kinetic: Drop & Squash","px":0.0,"py":0.85,"zoom":1.0,"aspect":0.55,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":10,"ease":1,"strength":1.1,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":64,"name":"Kinetic: Rise & Stretch","px":0.0,"py":-0.85,"zoom":1.0,"aspect":1.65,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":8,"ease":1,"strength":1.2,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":65,"name":"Kinetic: Whip Zoom Left","px":-1.15,"py":0.0,"zoom":1.45,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":16.0,"curve":6,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":66,"name":"Kinetic: Whip Zoom Right","px":1.15,"py":0.0,"zoom":1.45,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":16.0,"curve":6,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":67,"name":"Kinetic: Whip Zoom Top","px":0.0,"py":1.15,"zoom":1.45,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":16.0,"curve":6,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":68,"name":"Kinetic: Whip Zoom Bottom","px":0.0,"py":-1.15,"zoom":1.45,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":16.0,"curve":6,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":69,"name":"Kinetic: Snap Pop + Tilt CW","px":0.0,"py":0.0,"zoom":0.2,"aspect":1.0,"angle":-15.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":8,"ease":1,"strength":1.5,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":70,"name":"Kinetic: Snap Pop + Tilt CCW","px":0.0,"py":0.0,"zoom":0.2,"aspect":1.0,"angle":15.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":8,"ease":1,"strength":1.5,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":71,"name":"Kinetic: Blur Punch Out","px":0.0,"py":0.0,"zoom":1.85,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":20.0,"curve":5,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":72,"name":"Kinetic: Smooth Blur Drift","px":-0.25,"py":0.0,"zoom":0.92,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":18.0,"curve":2,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":73,"name":"Kinetic: Elastic Corner Drop","px":-0.35,"py":0.35,"zoom":0.7,"aspect":1.0,"angle":-25.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":9,"ease":1,"strength":1.2,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":74,"name":"Kinetic: Bounce Corner Rise","px":0.35,"py":-0.35,"zoom":0.7,"aspect":1.0,"angle":25.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":10,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":75,"name":"Kinetic: Fast Squash Snap","px":0.0,"py":0.0,"zoom":0.5,"aspect":2.1,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":6,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":76,"name":"Kinetic: Fast Stretch Snap","px":0.0,"py":0.0,"zoom":0.5,"aspect":0.45,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":6,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":77,"name":"Kinetic: Spiral Pull-Back CW","px":0.0,"py":0.0,"zoom":1.6,"aspect":1.0,"angle":-90.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":4,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":78,"name":"Kinetic: Spiral Pull-Back CCW","px":0.0,"py":0.0,"zoom":1.6,"aspect":1.0,"angle":90.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":4,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":79,"name":"Kinetic: Gentle Float Rise","px":0.0,"py":-0.2,"zoom":0.95,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":1,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":80,"name":"Kinetic: Quick Micro Pop","px":0.0,"py":0.0,"zoom":0.78,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":8,"ease":1,"strength":1.6,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":81,"name":"Combo: Float Hover + Fade","px":0.0,"py":-0.08,"zoom":0.92,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":2,"ease":1,"strength":1.0,"mid":1,"mstyle":0,"mfx":0.012,"mfy":0.022,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":82,"name":"Combo: Figure-8 Drift + Pop","px":0.0,"py":0.0,"zoom":0.5,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":8,"ease":1,"strength":1.0,"mid":1,"mstyle":1,"mfx":0.025,"mfy":0.02,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":83,"name":"Combo: Circular Orbit + Pop","px":0.0,"py":0.0,"zoom":0.35,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":4,"ease":1,"strength":1.0,"mid":1,"mstyle":2,"mfx":0.02,"mfy":0.02,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":84,"name":"Combo: Organic Float + Blur","px":0.0,"py":0.0,"zoom":0.85,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":20.0,"curve":1,"ease":1,"strength":1.0,"mid":1,"mstyle":3,"mfx":0.018,"mfy":0.018,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":85,"name":"Combo: Heartbeat Pulse + Pop","px":0.0,"py":0.0,"zoom":0.4,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":8,"ease":1,"strength":1.0,"mid":1,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.14,"mhb":1,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":86,"name":"Combo: Breathing Logo + Fade","px":0.0,"py":0.0,"zoom":0.9,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":1,"ease":1,"strength":1.0,"mid":1,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.08,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":87,"name":"Combo: Handheld Shake + Slam","px":0.0,"py":0.0,"zoom":2.1,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":10.0,"curve":6,"ease":1,"strength":1.0,"mid":1,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.025},{"id":88,"name":"Combo: Micro-Shake + Whip Left","px":-1.1,"py":0.0,"zoom":1.0,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":16.0,"curve":6,"ease":1,"strength":1.0,"mid":1,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.014},{"id":89,"name":"Combo: Tilt Sway + Pop","px":0.0,"py":0.0,"zoom":0.75,"aspect":1.0,"angle":-25.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":4,"ease":1,"strength":1.0,"mid":1,"mstyle":0,"mfx":0.0,"mfy":0.015,"mpulse":0.0,"mhb":0,"mwob":6.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":90,"name":"Combo: Continuous Slow Spin","px":0.0,"py":0.0,"zoom":0.2,"aspect":1.0,"angle":-180.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":4,"ease":1,"strength":1.0,"mid":1,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":35.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":91,"name":"Combo: Pendulum Wobble + Rise","px":0.0,"py":-0.5,"zoom":1.0,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":3,"ease":1,"strength":1.0,"mid":1,"mstyle":0,"mfx":0.0,"mfy":0.015,"mpulse":0.0,"mhb":0,"mwob":7.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":92,"name":"Combo: Cinematic De-Focus","px":0.0,"py":0.0,"zoom":1.18,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":32.0,"curve":3,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":93,"name":"Combo: Dreamy Drift Reveal","px":-0.18,"py":0.0,"zoom":1.0,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":22.0,"curve":1,"ease":1,"strength":1.0,"mid":1,"mstyle":3,"mfx":0.014,"mfy":0.014,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":94,"name":"Combo: Elastic Rubber Band","px":0.0,"py":0.0,"zoom":0.4,"aspect":1.9,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":9,"ease":1,"strength":1.2,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":95,"name":"Combo: Jelly Squash Bounce","px":0.0,"py":0.0,"zoom":0.35,"aspect":0.45,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":9,"ease":1,"strength":1.3,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":96,"name":"Combo: News Ticker Left","px":-1.15,"py":0.0,"zoom":1.0,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":1.0,"blur":0.0,"curve":5,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":97,"name":"Combo: Lower-Third Snap Up","px":0.0,"py":-0.35,"zoom":1.0,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":6,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":98,"name":"Combo: Social Sticker Pop","px":0.0,"py":0.0,"zoom":0.1,"aspect":1.0,"angle":-18.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":10,"ease":1,"strength":1.1,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":99,"name":"Combo: Badge Spin-In Bounce","px":0.0,"py":0.0,"zoom":0.15,"aspect":1.0,"angle":-180.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":10,"ease":1,"strength":1.0,"mid":0,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":100,"name":"Combo: Hero Showcase + Float","px":0.0,"py":0.0,"zoom":0.82,"aspect":1.0,"angle":-12.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":4,"ease":1,"strength":1.0,"mid":1,"mstyle":0,"mfx":0.0,"mfy":0.014,"mpulse":0.0,"mhb":0,"mwob":3.5,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":101,"name":"Combo: Turntable Spin + Orbit","px":0.0,"py":0.0,"zoom":0.6,"aspect":1.0,"angle":-180.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":4,"ease":1,"strength":1.0,"mid":1,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":25.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":102,"name":"Combo: Elastic Tilt + Pulse","px":0.0,"py":0.0,"zoom":0.5,"aspect":1.0,"angle":-20.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":9,"ease":1,"strength":1.0,"mid":1,"mstyle":0,"mfx":0.0,"mfy":0.0,"mpulse":0.06,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":103,"name":"Combo: Zoom Out + Float","px":0.0,"py":0.0,"zoom":1.5,"aspect":1.0,"angle":0.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":4,"ease":1,"strength":1.0,"mid":1,"mstyle":0,"mfx":0.0,"mfy":0.018,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0},{"id":104,"name":"Combo: Spin + Drift Showcase","px":0.0,"py":0.0,"zoom":0.65,"aspect":1.0,"angle":-90.0,"pitch":0.0,"yaw":0.0,"zmove":0.0,"opacity":0.0,"blur":0.0,"curve":4,"ease":1,"strength":1.0,"mid":1,"mstyle":2,"mfx":0.015,"mfy":0.015,"mpulse":0.0,"mhb":0,"mwob":0.0,"mspin":0.0,"mps":0.0,"mys":0.0,"mshake":0.0}];
+const grid = document.getElementById("grid");
+const searchEl = document.getElementById("search");
+const toastEl = document.getElementById("toast");
+let activeCat = "All";
+
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => toastEl.classList.remove("show"), 1600);
+}
+
+function categoryOf(name) {
+  return name.split(":")[0];
+}
+
+function easeOut(t, curve) {
+  if (curve === 8) { const c1 = 1.7; const c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
+  if (curve === 9) { return t === 0 ? 0 : t === 1 ? 1 : Math.pow(2, -10 * t) * Math.sin((t * 10 - 0.75) * (2 * Math.PI / 3)) + 1; }
+  if (curve === 10) {
+    const n1 = 7.5625, d1 = 2.75;
+    if (t < 1 / d1) return n1 * t * t;
+    if (t < 2 / d1) return n1 * (t -= 1.5 / d1) * t + 0.75;
+    if (t < 2.5 / d1) return n1 * (t -= 2.25 / d1) * t + 0.9375;
+    return n1 * (t -= 2.625 / d1) * t + 0.984375;
+  }
+  return 1 - Math.pow(1 - t, 3);
+}
+
+const boxes = [];
+const visibleBoxes = new Set();
+const io = new IntersectionObserver(entries => {
+  for (const e of entries) {
+    if (e.isIntersecting) visibleBoxes.add(e.target._boxItem);
+    else visibleBoxes.delete(e.target._boxItem);
+  }
+}, { rootMargin: "120px" });
+
+function render() {
+  const q = searchEl.value.trim().toLowerCase();
+  grid.innerHTML = "";
+  boxes.length = 0;
+  visibleBoxes.clear();
+  for (const p of PRESETS) {
+    const cat = categoryOf(p.name);
+    if (activeCat !== "All" && cat !== activeCat) continue;
+    if (q && !p.name.toLowerCase().includes(q) && !String(p.id).includes(q)) continue;
+    const card = document.createElement("div");
+    card.className = "card";
+    const code = String(p.id).padStart(3, "0") + ": " + p.name;
+    card.innerHTML = `
+      <div class="stage"><div class="png-box">PNG</div></div>
+      <div class="meta"><span class="num">#${String(p.id).padStart(3, "0")}</span><span class="cat">${cat}</span></div>
+      <div class="name">${p.name.replace(cat + ": ", "")}</div>
+    `;
+    card.onclick = () => {
+      navigator.clipboard?.writeText(code).catch(() => {});
+      showToast("Copied: " + code);
+    };
+    grid.appendChild(card);
+    const item = { p, el: card.querySelector(".png-box") };
+    card._boxItem = item;
+    boxes.push(item);
+    io.observe(card);
+  }
+}
+
+document.querySelectorAll(".pill").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeCat = btn.dataset.cat;
+    render();
+  };
+});
+searchEl.oninput = render;
+render();
+
+function tick(now) {
+  const cycle = (now % 2400) / 2400; // 2.4s loop: 0..0.42 in, 0.42..0.75 hold/mid, 0.75..1 out
+  let outF = 0, midW = 0;
+  if (cycle > 0.75) outF = Math.pow((cycle - 0.75) / 0.25, 2);
+  else if (cycle >= 0.42) midW = 1;
+  const tSec = now / 1000;
+  for (const item of visibleBoxes) {
+    const p = item.p;
+    const factor = cycle < 0.42 ? (1 - easeOut(cycle / 0.42, p.curve)) : outF;
+    const sign = cycle > 0.75 ? -1 : 1;
+    let dx = p.px * 44 * factor * sign;
+    let dy = -p.py * 34 * factor * sign;
+    let sc = 1 + (p.zoom - 1) * factor;
+    let sx = sc * (1 + (p.aspect - 1) * factor * 0.4);
+    let sy = sc / Math.max(0.4, (1 + (p.aspect - 1) * factor * 0.4));
+    let ang = p.angle * factor * sign;
+    let rx = p.pitch * factor * sign;
+    let ry = p.yaw * factor * sign;
+    let tz = p.zmove * 55 * factor;
+    let op = 1 + (p.opacity - 1) * factor;
+    let bl = p.blur * factor * 0.25;
+    if (p.mid && midW > 0) {
+      dx += p.mfx * 160 * Math.sin(tSec * 4) + p.mshake * 140 * Math.sin(tSec * 28);
+      dy += p.mfy * 160 * Math.cos(tSec * 4.5) + p.mshake * 140 * Math.cos(tSec * 31);
+      const pulse = p.mpulse * 0.5 * (1 - Math.cos(tSec * 6));
+      sx += pulse; sy += pulse;
+      ang += p.mwob * Math.sin(tSec * 5) + p.mspin * (tSec % 10);
+      rx += p.mps * Math.sin(tSec * 4);
+      ry += p.mys * Math.cos(tSec * 3.5);
+    }
+    item.el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, ${tz.toFixed(1)}px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg) rotate(${ang.toFixed(1)}deg) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+    item.el.style.opacity = Math.max(0, Math.min(1, op)).toFixed(3);
+    item.el.style.filter = bl > 0.2 ? `blur(${bl.toFixed(1)}px)` : "none";
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
